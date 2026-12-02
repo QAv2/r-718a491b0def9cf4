@@ -457,6 +457,49 @@
       font-size: 1.06rem;
       font-weight: 550;
       color: var(--text);
+      margin-bottom: 56px;
+    }
+
+    /* Terminal Capture Gallery */
+    .capture-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .capture-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .capture-card a {
+      display: block;
+      background: #000;
+    }
+
+    .capture-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .capture-card figcaption {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .capture-card figcaption strong {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--term-accent);
+      flex-shrink: 0;
     }
 
     @media (max-width: 700px) {
@@ -744,6 +787,54 @@
     <div class="final-banner">
       Skepticism isn't an obstacle to using AI—it's the design spec for the harness.
     </div>
+
+    <section>
+      <h2 class="section-title">Live Terminal Capture</h2>
+      <p class="lead" style="font-size: 0.98rem; margin-bottom: 24px;">
+        Four sequential screenshots of the exact terminal session that wrote, verified, rendered, and published this page. Click any frame to open full-size.
+      </p>
+      <div class="capture-stack">
+        <figure class="capture-card">
+          <a href="images/trust1.jpg" target="_blank" rel="noopener">
+            <img src="images/trust1.jpg" alt="Terminal capture 1: initial prompt, file creation, desktop render, and GitHub Pages deploy" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>01 / 04</strong>
+            <span>Prompt to live page &amp; GitHub deploy — writing the Markdown and HTML, opening the page on desktop, creating the opaque repo, and enabling GitHub Pages directly from the terminal.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="capture-card">
+          <a href="images/trust2.jpg" target="_blank" rel="noopener">
+            <img src="images/trust2.jpg" alt="Terminal capture 2: inspecting local memory, rules, and research files on disk before answering" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>02 / 04</strong>
+            <span>Inspecting disk before answering — reading the live memory index, architecture spec, researcher agent rules, and repo vaults on disk instead of guessing from training memory.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="capture-card">
+          <a href="images/trust3.jpg" target="_blank" rel="noopener">
+            <img src="images/trust3.jpg" alt="Terminal capture 3: evidence tiers and filesystem memory architecture readout" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>03 / 04</strong>
+            <span>Evidence tiers &amp; filesystem layout — breaking down [D]/[C]/[I]/[X] tiers, Memory Architecture v3, and earned rules stored as plain files on disk.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="capture-card">
+          <a href="images/trust4.jpg" target="_blank" rel="noopener">
+            <img src="images/trust4.jpg" alt="Terminal capture 4: trust-hardening mechanisms and pushing the updated page to GitHub" loading="lazy" />
+          </a>
+          <figcaption>
+            <strong>04 / 04</strong>
+            <span>Trust-hardening &amp; live update — out-of-family audits, blind QC, and pushing the new section straight back to GitHub Pages.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </div>
 </body>
 </html>

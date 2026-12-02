@@ -100,3 +100,21 @@ Nothing is trapped inside a vendor's opaque cloud memory:
 - **Verification over summary:** *"Show means show, not summarize."* Code gets run and tested; documents get rendered and opened; visuals go to galleries and watch surfaces. You judge real artifacts, not the AI's reassurance.
 
 **Skepticism isn't an obstacle to using AI—it's the design spec for the harness.**
+
+---
+
+## Live Terminal Capture
+
+Four sequential screenshots of the exact session that built, verified, and published this page:
+
+1. **Prompt to live page & GitHub deploy** — writing the files, opening the rendered HTML on desktop, creating the opaque repo, and enabling GitHub Pages directly from the terminal.
+   ![Terminal capture 1 — prompt, render, and GitHub Pages deploy](images/trust1.jpg)
+
+2. **Inspecting disk before answering** — when asked about the embedded trust workflow, the agent reads the live configuration, memory architecture, and researcher rules on disk rather than guessing from memory.
+   ![Terminal capture 2 — inspecting local files before answering](images/trust2.jpg)
+
+3. **Evidence tiers & filesystem layout** — breaking down `[D]`/`[C]`/`[I]`/`[X]` tiers, Memory Architecture v3, and earned rules on disk.
+   ![Terminal capture 3 — evidence tiers and filesystem memory](images/trust3.jpg)
+
+4. **Trust-hardening & live update** — out-of-family audits, blind QC, and pushing the new section straight back to `main`.
+   ![Terminal capture 4 — trust mechanisms and live GitHub push](images/trust4.jpg)
