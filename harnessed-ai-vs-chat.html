@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Chat App vs. Harnessed Terminal AI</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #161921;
+      --surface-alt: #1c202a;
+      --border: #282e3d;
+      --text: #ecebe6;
+      --muted: #9aa3b2;
+      --chat-accent: #e09f5a;
+      --chat-bg: rgba(224, 159, 90, 0.08);
+      --chat-border: rgba(224, 159, 90, 0.28);
+      --term-accent: #5cd6a5;
+      --term-bg: rgba(92, 214, 165, 0.08);
+      --term-border: rgba(92, 214, 165, 0.28);
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 24px 80px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--term-accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 74ch;
+    }
+
+    .lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 32px 0 52px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 28px;
+    }
+
+    .card.chat {
+      border-top: 3px solid var(--chat-accent);
+    }
+
+    .card.term {
+      border-top: 3px solid var(--term-accent);
+    }
+
+    .card-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card.chat .card-label { color: var(--chat-accent); }
+    .card.term .card-label { color: var(--term-accent); }
+
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th:nth-child(1) { color: var(--muted); width: 18%; }
+    thead th:nth-child(2) { color: var(--chat-accent); width: 41%; }
+    thead th:nth-child(3) { color: var(--term-accent); width: 41%; }
+
+    tbody td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+
+    tbody td:nth-child(2) {
+      color: var(--muted);
+    }
+
+    tbody td:nth-child(3) {
+      color: var(--text);
+      background: rgba(92, 214, 165, 0.03);
+    }
+
+    /* Loop Comparison */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .loop-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 28px;
+    }
+
+    .loop-box h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge.chat {
+      background: var(--chat-bg);
+      color: var(--chat-accent);
+      border: 1px solid var(--chat-border);
+    }
+
+    .badge.term {
+      background: var(--term-bg);
+      color: var(--term-accent);
+      border: 1px solid var(--term-border);
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .loop-box.term .steps li {
+      color: var(--text);
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .loop-box.chat .step-num {
+      background: var(--chat-bg);
+      color: var(--chat-accent);
+      border: 1px solid var(--chat-border);
+    }
+
+    .loop-box.term .step-num {
+      background: var(--term-bg);
+      color: var(--term-accent);
+      border: 1px solid var(--term-border);
+    }
+
+    /* Live Proof Callout */
+    .live-proof {
+      background: linear-gradient(180deg, rgba(92, 214, 165, 0.07) 0%, rgba(22, 25, 33, 0.95) 100%);
+      border: 1px solid var(--term-border);
+      border-radius: 12px;
+      padding: 30px 32px;
+    }
+
+    .live-proof .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .live-proof h2 {
+      font-size: 1.4rem;
+      font-weight: 650;
+      margin-bottom: 12px;
+    }
+
+    .live-proof p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 78ch;
+    }
+
+    .proof-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .proof-list li {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: var(--text);
+      background: rgba(15, 17, 21, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .proof-list li span {
+      color: var(--term-accent);
+      margin-right: 10px;
+    }
+
+    .closing {
+      font-size: 1.05rem;
+      color: var(--text);
+      font-weight: 500;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 28px 16px 56px; }
+      thead { display: none; }
+      tbody tr {
+        display: block;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      tbody td {
+        display: block;
+        padding: 6px 0;
+        border: none;
+      }
+      tbody td:nth-child(3) { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Live Terminal Harness // Field Note</div>
+      <h1>Chat App vs. Harnessed Terminal AI</h1>
+      <p class="lead">
+        <strong>Across a counter vs. at the bench.</strong> Same underlying intelligence, completely different leverage.
+        The difference isn't smarter answers—it's giving the model hands, eyes, memory, and a closed feedback loop inside the environment where the work actually lives.
+      </p>
+    </header>
+
+    <div class="thesis-grid">
+      <div class="card chat">
+        <span class="card-label">Browser Chat App</span>
+        <h2>A consultant behind glass</h2>
+        <p>
+          You carry your problem up to the window, describe what's on your machine, copy the advice,
+          walk back to your desk, try it, and return with the error message. The model can only talk about the work.
+        </p>
+      </div>
+      <div class="card term">
+        <span class="card-label">Harnessed in the Terminal</span>
+        <h2>A collaborator at the bench</h2>
+        <p>
+          It reads your files, runs commands, sees real failures, remembers how you work across sessions,
+          and loops until the output is verified. You direct the work and judge the result.
+        </p>
+      </div>
+    </div>
+
+    <section>
+      <h2 class="section-title">Side by Side</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>AI in a Chat App</th>
+              <th>Harnessed AI in the Terminal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Access</td>
+              <td>Trapped in a browser tab. Only sees what you remember to copy and paste in.</td>
+              <td>Reads your files, inspects git history, checks processes, and edits directly in place.</td>
+            </tr>
+            <tr>
+              <td>Execution</td>
+              <td>Advisory only. Writes code and shell commands it cannot run.</td>
+              <td>Runs commands, builds projects, executes tests, and drives local or remote pipelines.</td>
+            </tr>
+            <tr>
+              <td>Feedback Loop</td>
+              <td>Open loop. Guesses whether a fix works; you are the one who finds out.</td>
+              <td>Closed loop. Runs the check, reads the real error, fixes the root cause, and verifies the result.</td>
+            </tr>
+            <tr>
+              <td>Memory &amp; Rules</td>
+              <td>Starts from scratch every tab. You re-explain your setup and standards every session.</td>
+              <td>Loads persistent project state, machine constraints, and working laws automatically.</td>
+            </tr>
+            <tr>
+              <td>Scale</td>
+              <td>One prompt, one wall of text, one turn at a time.</td>
+              <td>Splits work across parallel subagents, runs background jobs, and builds its own inspection tools.</td>
+            </tr>
+            <tr>
+              <td>Your Role</td>
+              <td>Copy-paste courier and manual debugger.</td>
+              <td>Director and gatekeeper—judging finished outputs instead of babysitting individual steps.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">The Real Difference: Who Closes the Loop?</h2>
+      <div class="loop-grid">
+        <div class="loop-box chat">
+          <h3>
+            Chat App
+            <span class="badge chat">Human as Courier</span>
+          </h3>
+          <ol class="steps">
+            <li><span class="step-num">1</span>You explain the problem and paste relevant snippets.</li>
+            <li><span class="step-num">2</span>The model guesses a solution from partial context.</li>
+            <li><span class="step-num">3</span>You copy the output into your editor and run it.</li>
+            <li><span class="step-num">4</span>It fails. You copy the traceback back into the browser.</li>
+            <li><span class="step-num">5</span>Repeat until you either fix it yourself or give up.</li>
+          </ol>
+        </div>
+
+        <div class="loop-box term">
+          <h3>
+            Harnessed Terminal
+            <span class="badge term">Closed Loop</span>
+          </h3>
+          <ol class="steps">
+            <li><span class="step-num">1</span>You state the goal in plain language.</li>
+            <li><span class="step-num">2</span>The agent inspects the real workspace, rules, and state on disk.</li>
+            <li><span class="step-num">3</span>It makes the edit, runs verification, and reads the actual output.</li>
+            <li><span class="step-num">4</span>If something breaks, it diagnoses and fixes it before handing it back.</li>
+            <li><span class="step-num">5</span>You review a working result—not a rough draft you still have to assemble.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="live-proof">
+      <div class="eyebrow">Exhibit A // Right Now</div>
+      <h2>What just happened on this screen</h2>
+      <p>
+        You asked a question in the terminal and asked for it rendered as HTML. Instead of dumping raw markup into a chat box
+        for you to highlight, copy, save, and double-click, the harness executed the whole delivery:
+      </p>
+      <ul class="proof-list">
+        <li><span>01</span>Applied your standing workspace rules (plain register, canonical Markdown paired with styled HTML).</li>
+        <li><span>02</span>Wrote both source and rendered files directly to disk in your workspace.</li>
+        <li><span>03</span>Launched the page straight onto your desktop via <code>xdg-open</code> for immediate review.</li>
+      </ul>
+      <div class="closing">
+        A chat app gives you text to act on. A harnessed terminal AI acts with you—inside the machine, against real ground truth.
+      </div>
+    </section>
+  </div>
+</body>
+</html>
