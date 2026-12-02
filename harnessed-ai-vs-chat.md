@@ -50,3 +50,53 @@ You asked a question in the terminal and asked for it rendered as HTML. Instead 
 3. Launched the browser on your desktop to put the finished page in front of you.
 
 Same underlying intelligence—completely different leverage. The model isn't just talking about the work anymore; it's doing the work inside the environment where the work actually lives.
+
+---
+
+## Trust Without Blind Faith: How the Workflow Lives on Disk
+
+The answer to trust issues with AI isn't to trust the model more—it's to **build a harness that makes blind trust unnecessary.** Over a year of daily terminal work, that principle gets embedded directly into the filesystem as plain text you own, inspect, and version across models.
+
+### 1. Memory & Training Are Never Trusted as Sources
+
+In a chat app, a model answers from training weights and sounds equally confident whether it's quoting a court filing or hallucinating a footnote. In a harnessed research workflow, model memory is treated as a **lead**, never as a **source**:
+
+- **Zero-memory-citation vaults:** Research repos maintain a local **Primary-Source Vault**:
+  - `vault/raw/` — git-ignored raw PDFs, HTML snapshots, and JSON responses.
+  - `vault/text/` — tracked plain-text primary records, each **SHA-256 hashed** and indexed in `vault/VAULT-INDEX.md`.
+  - If a claim isn't backed by a fetched, saved, verifiable source on disk, it doesn't enter the documented record.
+- **Bounded research workers:** Dedicated researcher agent specs enforce primary sources first (archives, official records, measured drawings, papers), require a URL or full citation for every claim, mark inference explicitly, and stop when the sources run thin instead of guessing.
+- **Prior-art checks:** Before inventing a technical solve from scratch, lightweight research agents check whether a published solve already exists (`done` / `pieces` / `new`).
+
+### 2. Tiered Evidence Categories
+
+To prevent models from smoothing speculation into confident prose, every claim is classified into an explicit **evidence tier**:
+
+- **`[D]` Documented** — a primary source exists (official document, transcript, FOIA release, court filing, published data).
+- **`[C]` Credible** — firsthand testimony from a credentialed source, or corroborated across multiple independent outlets.
+- **`[I]` Inference** — pattern-based reasoning drawn from documented facts, explicitly labeled so it never masquerades as fact.
+- **`[X]` Where the Fog Swallowed It / Unverified** — where the record stops. Instead of papering over gaps, the absence of evidence is recorded directly.
+
+Nothing in `[C]` is treated as `[D]`, and nothing in `[I]` is allowed to sneak into `[D]`.
+
+### 3. How the Architecture Lives in the Filesystem
+
+Nothing is trapped inside a vendor's opaque cloud memory:
+
+- **The Constitution (`~/.claude/CLAUDE.md`, mirrored across CLI agents):** Loaded into every session from every directory. Holds hardware constraints, cross-project laws, cohort rules, and safety boundaries.
+- **Tiered Memory Architecture (`memory/MEMORY.md` + per-project topic files):**
+  - `MEMORY.md` is strictly a **pointer index** (`ABR name → topic-file.md · repo path`) grouped into *Projects*, *Standing tracks*, and *Reference*. No live state lives there, so it never bloats.
+  - Each project has its own **topic file** whose frontmatter holds current state (`⚡ next`) and whose body holds the session log and lane-specific laws.
+  - Recency is derived from filesystem `mtime`, not hand-maintained lists.
+- **Earned Rules (`RULES.md` + `feedback-*.md`):** Every time an AI makes a real mistake, the lesson is written as a permanent rule file on disk. You don't re-fight the same failure mode next month.
+- **Checkpoints & Clean Wipes:** Structured `checkpoint` and `continue` routines lock verified state to disk and clean up temporary scaffolding before clearing the context window.
+
+### 4. Other Trust-Hardening Mechanisms
+
+- **Out-of-family adversarial audits:** A model never grades its own homework alone. Drafts and claims go through `audit/` passes run by **different model families** acting as hostile critics and fact-checkers.
+- **Blind zero-context reads & blind QC:** A separate reader inspects outputs with **zero context** about the intent—and in A/B comparisons, the model key stays sealed until the human calls the winner.
+- **Cross-model cohort law:** No single model is treated as infallible. When one model beats another on a craft point, the win is written into the shared spec so every model inherits it.
+- **Nothing-locked law:** A "lock" is working state, not immunity. A valid blind read or new primary evidence reopens anything.
+- **Verification over summary:** *"Show means show, not summarize."* Code gets run and tested; documents get rendered and opened; visuals go to galleries and watch surfaces. You judge real artifacts, not the AI's reassurance.
+
+**Skepticism isn't an obstacle to using AI—it's the design spec for the harness.**

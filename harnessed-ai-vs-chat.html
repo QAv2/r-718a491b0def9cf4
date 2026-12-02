@@ -341,6 +341,124 @@
       padding-top: 18px;
     }
 
+    /* Trust / Embedded Architecture Section */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 60px 0 48px;
+    }
+
+    .sub-hero {
+      margin-bottom: 36px;
+    }
+
+    .sub-hero h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .tier-tag {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .tier-d { background: rgba(92, 214, 165, 0.14); color: #5cd6a5; border: 1px solid rgba(92, 214, 165, 0.35); }
+    .tier-c { background: rgba(110, 168, 254, 0.14); color: #7eb2ff; border: 1px solid rgba(110, 168, 254, 0.35); }
+    .tier-i { background: rgba(224, 159, 90, 0.14); color: #e09f5a; border: 1px solid rgba(224, 159, 90, 0.35); }
+    .tier-x { background: rgba(224, 108, 117, 0.14); color: #e87c85; border: 1px solid rgba(224, 108, 117, 0.35); }
+
+    .tier-card h3 {
+      font-size: 1rem;
+      font-weight: 650;
+      margin-bottom: 6px;
+    }
+
+    .tier-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tree-block {
+      background: #0b0d11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--text);
+      overflow-x: auto;
+      margin: 18px 0 24px;
+    }
+
+    .tree-block .dim { color: var(--muted); }
+    .tree-block .acc { color: var(--term-accent); }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .pillar h3 {
+      font-size: 1.02rem;
+      font-weight: 650;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .pillar p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .pillar code {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--term-accent);
+    }
+
+    .final-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--term-accent);
+      border-radius: 10px;
+      padding: 22px 26px;
+      font-size: 1.06rem;
+      font-weight: 550;
+      color: var(--text);
+    }
+
     @media (max-width: 700px) {
       body { padding: 28px 16px 56px; }
       thead { display: none; }
@@ -484,6 +602,148 @@
         A chat app gives you text to act on. A harnessed terminal AI acts with you—inside the machine, against real ground truth.
       </div>
     </section>
+
+    <hr class="divider" />
+
+    <div class="sub-hero">
+      <div class="eyebrow">Trust Architecture // Embedded on Disk</div>
+      <h2>Trust without blind faith: how the workflow lives in the filesystem</h2>
+      <p class="lead">
+        The answer to having trust issues with AI isn't to trust the model more—it's to <strong>build a harness that makes blind trust unnecessary.</strong>
+        Over a year of daily terminal work, that principle gets embedded directly into the filesystem as plain text you own, inspect, and version across models.
+      </p>
+    </div>
+
+    <section>
+      <h2 class="section-title">1. Memory &amp; Training Are Never Trusted as Sources</h2>
+      <div class="pillar-grid">
+        <div class="pillar">
+          <h3>Zero-Memory-Citation Vaults</h3>
+          <p>
+            Model weights and chat memory are treated as leads, never sources. Research repos keep a local
+            <strong>Primary-Source Vault</strong>: <code>vault/raw/</code> for original PDFs, HTML snapshots, and JSON,
+            paired with <code>vault/text/</code> verified by <strong>SHA-256 hashes</strong> in <code>vault/VAULT-INDEX.md</code>.
+            If it isn't fetched and verifiable on disk, it doesn't enter the documented record.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Bounded Research Workers</h3>
+          <p>
+            Dedicated researcher agent specs enforce primary sources first (archives, official records, measured drawings, papers),
+            require a URL or full citation for every claim, mark inference explicitly, and stop when sources run thin instead of guessing.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Prior-Art Checks</h3>
+          <p>
+            Before inventing a technical solve from scratch, lightweight research workers check whether a published solve already exists
+            (<code>done</code> / <code>pieces</code> / <code>new</code>) so the model doesn't reinvent broken wheels from stale training data.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">2. Tiered Evidence Categories</h2>
+      <p class="lead" style="font-size: 0.98rem;">
+        To stop models from smoothing speculation into confident prose, every research claim is tagged by evidence tier.
+        Nothing in <strong>[C]</strong> is treated as <strong>[D]</strong>, and nothing in <strong>[I]</strong> is allowed to sneak into <strong>[D]</strong>.
+      </p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <span class="tier-tag tier-d">[D] Documented</span>
+          <h3>Primary Record</h3>
+          <p>A primary source exists on disk or record: official document, transcript, FOIA release, court filing, or published dataset.</p>
+        </div>
+        <div class="tier-card">
+          <span class="tier-tag tier-c">[C] Credible</span>
+          <h3>Corroborated Reporting</h3>
+          <p>Firsthand testimony from a credentialed source, or corroborated across multiple independent outlets.</p>
+        </div>
+        <div class="tier-card">
+          <span class="tier-tag tier-i">[I] Inference</span>
+          <h3>Labeled Pattern</h3>
+          <p>Pattern-based reasoning drawn from documented facts—explicitly marked so it never masquerades as fact.</p>
+        </div>
+        <div class="tier-card">
+          <span class="tier-tag tier-x">[X] Unverified</span>
+          <h3>Where the Fog Swallowed It</h3>
+          <p>Where the record stops. Instead of papering over gaps, the absence of evidence is recorded directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">3. How It Lives in the Filesystem</h2>
+      <p class="lead" style="font-size: 0.98rem;">
+        Nothing is trapped inside a vendor's opaque cloud memory. Rules, project state, and source vaults are plain files in your workspace.
+      </p>
+      <pre class="tree-block"><span class="acc">~/.claude/</span> <span class="dim">(mirrored across CLI agents)</span>
+├── <span class="acc">CLAUDE.md</span>                 <span class="dim">← The Constitution: machine limits, cross-lane laws, cohort rules</span>
+├── <span class="acc">agents/</span>                   <span class="dim">← Bounded worker specs (researcher.md, haiku/opus/fable roles)</span>
+├── <span class="acc">commands/ &amp; skills/</span>       <span class="dim">← Structured checkpoint &amp; continue handoffs before context wipes</span>
+└── <span class="acc">projects/.../memory/</span>      <span class="dim">← Memory Architecture v3</span>
+    ├── <span class="acc">MEMORY.md</span>             <span class="dim">← Plain pointer list (ABR → topic-file.md · repo path); zero live state</span>
+    ├── <span class="acc">RULES.md</span>              <span class="dim">← Index of earned lessons (each mistake becomes a permanent feedback-*.md)</span>
+    └── <span class="acc">&lt;lane&gt;.md</span>             <span class="dim">← Per-project state (⚡ next), session log, lane laws; recency via mtime</span>
+
+<span class="acc">~/&lt;project-repo&gt;/</span>
+├── <span class="acc">vault/raw/</span>                <span class="dim">← Git-ignored primary PDFs, HTML snapshots, raw JSON</span>
+├── <span class="acc">vault/text/</span>               <span class="dim">← Tracked plain-text primary records + SHA-256 VAULT-INDEX.md</span>
+├── <span class="acc">audit/</span>                    <span class="dim">← Multi-pass out-of-family adversarial &amp; fact-check audits</span>
+└── <span class="acc">tools/</span>                    <span class="dim">← Deterministic verification scripts, vault search, HTML renderers</span></pre>
+    </section>
+
+    <section>
+      <h2 class="section-title">4. Other Trust-Hardening Mechanisms</h2>
+      <div class="pillar-grid">
+        <div class="pillar">
+          <h3>Out-of-Family Adversarial Audits</h3>
+          <p>
+            A model never grades its own homework alone. Drafts and claims go through <code>audit/</code> passes run by
+            <strong>different model families</strong> acting as hostile critics and fact-checkers.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Blind Zero-Context Reads &amp; Blind QC</h3>
+          <p>
+            A separate reader inspects outputs with <strong>zero context</strong> about the intent—and in A/B comparisons,
+            the model key stays sealed until the human calls the winner.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Cross-Model Cohort Law</h3>
+          <p>
+            No single model is treated as infallible. When one model beats another on a craft point, the win is written into the shared spec
+            so every model on the bench inherits it.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Nothing-Locked Law</h3>
+          <p>
+            A "lock" is working state, not immunity. A valid blind read or new primary evidence reopens anything—no rigidity for discipline's sake.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Verification Over Summary</h3>
+          <p>
+            <em>"Show means show, not summarize."</em> Code gets run and tested; documents get rendered and opened; visuals go to galleries and watch surfaces.
+            You judge real artifacts, not the AI's reassurance.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Earned Rules on Disk</h3>
+          <p>
+            Every real mistake (a test touching user data, silent fallback, skipped verification) becomes a named <code>feedback-*.md</code> rule file.
+            You don't re-fight the same failure mode next month.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="final-banner">
+      Skepticism isn't an obstacle to using AI—it's the design spec for the harness.
+    </div>
   </div>
 </body>
 </html>
